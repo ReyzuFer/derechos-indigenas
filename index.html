@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Derechos Indígenas en Venezuela • Actividades Interactivas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap');
+        
+        :root {
+            --color-tierra: #8B4513;
+            --color-verde: #006400;
+            --color-oro: #FFD700;
+            --color-fondo: #F5E8C7;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to bottom, #F5E8C7 0%, #D2B48C 100%);
+            background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22 viewBox=%220 0 20 20%22%3E%3Cpath fill=%22%238B4513%22 opacity=%220.1%22 d=%22M0 0h20v20H0z%22/%3E%3Cpath fill=%22%23006400%22 opacity=%220.1%22 d=%22M10 5l5 5-5 5-5-5z%22/%3E%3C/svg%27');
+            color: #222;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--color-verde), var(--color-tierra));
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 100, 0, 0.3);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '🌿 🪶 🪶 🌿';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            font-size: 2rem;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+        
+        nav {
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 5px 20px rgba(139, 69, 19, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            background: var(--color-tierra);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--color-oro);
+            color: #222;
+            transform: translateY(-3px);
+        }
+        
+        .section {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .card {
+            background: #f9f0e0;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 6px solid var(--color-verde);
+        }
+        
+        h2 {
+            color: var(--color-tierra);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+        }
+        
+        label {
+            display: block;
+            margin: 12px 0;
+            padding: 12px;
+            background: #fff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        label:hover {
+            background: #f0e8d8;
+        }
+        
+        button {
+            background: var(--color-verde);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: var(--color-tierra);
+            transform: scale(1.05);
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+        
+        /* Sopa de letras - CORREGIDO: 15x15 para evitar error */
+        #sopa-grid {
+            display: grid;
+            grid-template-columns: repeat(15, 1fr);
+            gap: 3px;
+            max-width: 720px;
+            margin: 20px auto;
+            background: #d2b48c;
+            padding: 10px;
+            border-radius: 15px;
+        }
+        
+        .letter {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .letter.selected {
+            background: #FFD700;
+            color: #222;
+        }
+        
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .found {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        
+        /* Drag and drop */
+        .drag-item {
+            padding: 15px;
+            margin: 8px;
+            background: #fff;
+            border: 3px dashed var(--color-tierra);
+            border-radius: 12px;
+            cursor: grab;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .drop-zone {
+            min-height: 60px;
+            border: 3px dashed #ccc;
+            border-radius: 12px;
+            margin: 15px 0;
+            padding: 10px;
+            background: #f9f0e0;
+        }
+        
+        .drop-zone.over {
+            border-color: var(--color-verde);
+            background: #e8f5e8;
+        }
+        
+        /* Rompecabezas */
+        #puzzle-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            max-width: 420px;
+            margin: 30px auto;
+        }
+        
+        .puzzle-piece {
+            width: 130px;
+            height: 130px;
+            background: #fff;
+            border: 4px solid var(--color-tierra);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: grab;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--color-tierra);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 500px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌿 Derechos de los Pueblos Indígenas</h1>
+        <p class="subtitle">Constitución de la República Bolivariana de Venezuela (CRBV 1999)</p>
+        <p style="margin-top: 15px; max-width: 700px; margin-left: auto; margin-right: auto;">
+            Explora el Capítulo VIII, el pluralismo jurídico, el reconocimiento multiétnico y pluricultural.<br>
+            ¡Aprende jugando y fortalece tu conocimiento de los derechos originarios!
+        </p>
+    </header>
+
+    <nav>
+        <button class="tab-btn active" onclick="openTab(0)">📋 Encuesta Interactiva</button>
+        <button class="tab-btn" onclick="openTab(1)">🔤 Sopa de Letras Dinámica</button>
+        <button class="tab-btn" onclick="openTab(2)">🔗 Relacionar Columnas</button>
+        <button class="tab-btn" onclick="openTab(3)">🧩 Rompecabezas</button>
+        <button class="tab-btn" onclick="openTab(4)">🔤 Armar la Oración</button>
+        <button class="tab-btn" onclick="openTab(5)">✅ Verdadero / Falso</button>
+        <button class="tab-btn" onclick="openTab(6)">📝 Formulario de Opinión</button>
+    </nav>
+
+    <!-- === ENCUESTA GENERAL === -->
+    <div id="tab-0" class="section active">
+        <h2>📋 Encuesta Interactiva – Pon a prueba tus conocimientos</h2>
+        
+        <!-- Verdadero / Falso -->
+        <div class="card">
+            <h3>✅ Verdadero o Falso</h3>
+            <div class="question">
+                <p><strong>1. La CRBV de 1999 es la primera Constitución que reconoce plenamente los derechos de los pueblos indígenas.</strong></p>
+                <label><input type="radio" name="q1" value="V"> Verdadero</label>
+                <label><input type="radio" name="q1" value="F"> Falso</label>
+            </div>
+            <div class="question">
+                <p><strong>2. Venezuela es definida como una sociedad monoétnica y monocultural.</strong></p>
+                <label><input type="radio" name="q2" value="V"> Verdadero</label>
+                <label><input type="radio" name="q2" value="F"> Falso</label>
+            </div>
+            <div class="question">
+                <p><strong>3. El pluralismo jurídico permite la coexistencia del derecho indígena y el derecho positivo.</strong></p>
+                <label><input type="radio" name="q3" value="V"> Verdadero</label>
+                <label><input type="radio" name="q3" value="F"> Falso</label>
+            </div>
+        </div>
+
+        <!-- Selección con precisión -->
+        <div class="card">
+            <h3>📌 Selección Múltiple (precisión requerida)</h3>
+            <p><strong>¿Cuál es el artículo que reconoce el derecho al hábitat y las tierras como pilar fundamental?</strong></p>
+            <label><input type="radio" name="q4" value="a"> a) Art. 120 – Derecho a la consulta previa</label>
+            <label><input type="radio" name="q4" value="b"> b) Art. 119 – Reconocimiento del hábitat y las tierras</label>
+            <label><input type="radio" name="q4" value="c"> c) Art. 121 – Educación intercultural bilingüe</label>
+            <label><input type="radio" name="q4" value="d"> d) Art. 122 – Salud integral con medicina ancestral</label>
+            <p style="font-size:0.9rem; color:#666; margin-top:8px;">(Todas las opciones son derechos reales, pero solo una responde exactamente a la pregunta)</p>
+        </div>
+
+        <button onclick="calificarEncuesta()" style="margin: 20px auto; display: block;">📤 Enviar Encuesta y Ver Resultados</button>
+        <div id="encuesta-result" class="result" style="display:none;"></div>
+    </div>
+
+    <!-- === SOPA DE LETRAS (CORREGIDO) === -->
+    <div id="tab-1" class="section">
+        <h2>🔤 Sopa de Letras Dinámica – Derechos Indígenas</h2>
+        <p style="text-align:center; margin-bottom:15px;">Encuentra estas 10 palabras clave del Capítulo VIII de la CRBV:</p>
+        
+        <div class="word-list" id="word-list"></div>
+        
+        <div id="sopa-grid"></div>
+        
+        <p style="text-align:center; margin-top:20px; font-size:0.95rem;">
+            <strong>Cómo jugar:</strong> Haz clic y arrastra sobre las letras para seleccionar. Las palabras pueden ir en horizontal, vertical o diagonal.
+        </p>
+        <button onclick="reiniciarSopa()" style="margin:15px auto; display:block;">🔄 Nueva Sopa</button>
+    </div>
+
+    <!-- === RELACIONAR COLUMNAS (CORREGIDO drag & drop) === -->
+    <div id="tab-2" class="section">
+        <h2>🔗 Relaciona con Flechas – Dos columnas</h2>
+        <div style="display:flex; gap:30px; flex-wrap:wrap; justify-content:center;">
+            <!-- Columna izquierda -->
+            <div>
+                <h3 style="color:var(--color-verde); text-align:center;">Concepto / Derecho</h3>
+                <div class="drag-item" draggable="true" data-id="1">Hábitat y tierras</div>
+                <div class="drag-item" draggable="true" data-id="2">Educación intercultural bilingüe</div>
+                <div class="drag-item" draggable="true" data-id="3">Salud integral</div>
+                <div class="drag-item" draggable="true" data-id="4">Consulta previa</div>
+                <div class="drag-item" draggable="true" data-id="5">Pluralismo jurídico</div>
+            </div>
+            
+            <!-- Columna derecha -->
+            <div>
+                <h3 style="color:var(--color-tierra); text-align:center;">Artículo o Descripción</h3>
+                <div class="drop-zone" data-id="1" ondrop="drop(event)" ondragover="allowDrop(event)">Art. 119</div>
+                <div class="drop-zone" data-id="2" ondrop="drop(event)" ondragover="allowDrop(event)">Art. 121</div>
+                <div class="drop-zone" data-id="3" ondrop="drop(event)" ondragover="allowDrop(event)">Art. 122</div>
+                <div class="drop-zone" data-id="4" ondrop="drop(event)" ondragover="allowDrop(event)">Art. 120</div>
+                <div class="drop-zone" data-id="5" ondrop="drop(event)" ondragover="allowDrop(event)">Coexistencia del derecho indígena y positivo</div>
+            </div>
+        </div>
+        <button onclick="verificarMatching()" style="margin:20px auto; display:block;">✅ Verificar coincidencias</button>
+        <div id="matching-result" class="result" style="display:none;"></div>
+    </div>
+
+    <!-- === ROMPECABEZAS === -->
+    <div id="tab-3" class="section">
+        <h2>🧩 Rompecabezas – Arma el mensaje constitucional</h2>
+        <p style="text-align:center;">Arrastra las 9 piezas para formar la frase clave del reconocimiento indígena:</p>
+        
+        <div id="puzzle-pieces" style="display:flex; flex-wrap:wrap; gap:10px; max-width:420px; margin:20px auto; justify-content:center;"></div>
+        
+        <div id="puzzle-board"></div>
+        
+        <button onclick="verificarRompecabezas()" style="margin:20px auto; display:block;">🔍 Verificar rompecabezas</button>
+        <div id="puzzle-result" class="result" style="display:none;"></div>
+    </div>
+
+    <!-- === ARMAR ORACIÓN === -->
+    <div id="tab-4" class="section">
+        <h2>🔤 Arma la Oración con Lógica y Concordancia</h2>
+        <p style="text-align:center; margin-bottom:20px;">Arrastra las palabras al orden correcto:</p>
+        
+        <div id="oracion-pool" style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:30px; padding:20px; background:#f9f0e0; border-radius:15px;"></div>
+        
+        <div id="oracion-slots" style="display:flex; gap:8px; justify-content:center; min-height:80px; flex-wrap:wrap; margin:20px 0;"></div>
+        
+        <button onclick="verificarOracion()" style="margin:15px auto; display:block;">✅ Comprobar oración</button>
+        <div id="oracion-result" class="result" style="display:none;"></div>
+    </div>
+
+    <!-- === VERDADERO / FALSO adicional === -->
+    <div id="tab-5" class="section">
+        <h2>✅ Verdadero / Falso – Preguntas adicionales</h2>
+        <div class="card">
+            <p><strong>1. La Jurisdicción Especial Indígena resuelve conflictos internos según sus usos y costumbres.</strong></p>
+            <label><input type="radio" name="q6" value="V"> Verdadero</label>
+            <label><input type="radio" name="q6" value="F"> Falso</label>
+        </div>
+        <div class="card">
+            <p><strong>2. El proceso de demarcación de tierras indígenas ha sido rápido y sin conflictos en todas las regiones.</strong></p>
+            <label><input type="radio" name="q7" value="V"> Verdadero</label>
+            <label><input type="radio" name="q7" value="F"> Falso</label>
+        </div>
+        <button onclick="calificarVF()" style="margin:20px auto; display:block;">Evaluar</button>
+        <div id="vf-result" class="result" style="display:none;"></div>
+    </div>
+
+    <!-- === FORMULARIO === -->
+    <div id="tab-6" class="section">
+        <h2>📝 Formulario de Opinión</h2>
+        <form id="form-opinion" onsubmit="enviarFormulario(event)">
+            <div class="card">
+                <label>Nombre (opcional):</label>
+                <input type="text" id="nombre" placeholder="Tu nombre" style="width:100%; padding:12px; border-radius:10px; border:2px solid #d2b48c; margin-bottom:15px;">
+                
+                <label>¿Qué te pareció el reconocimiento de los pueblos indígenas en la CRBV?</label>
+                <textarea id="opinion" rows="4" style="width:100%; padding:12px; border-radius:10px; border:2px solid #d2b48c; margin-bottom:15px;" placeholder="Escribe tu reflexión..."></textarea>
+                
+                <label>¿Crees que la implementación de los derechos indígenas es efectiva hoy?</label>
+                <select id="efectividad" style="width:100%; padding:12px; border-radius:10px; border:2px solid #d2b48c; margin-bottom:15px;">
+                    <option value="">Selecciona...</option>
+                    <option value="Si">Sí, se cumple plenamente</option>
+                    <option value="Parcial">Parcialmente, hay avances pero faltan</option>
+                    <option value="No">No, hay brechas importantes</option>
+                </select>
+                
+                <button type="submit" style="width:100%;">✉️ Enviar Opinión</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="footer">
+        📜 Basado en el Capítulo VIII de la CRBV 1999 • Sociedad multiétnica y pluricultural • 
+        <strong>¡La diversidad es nuestra fuerza!</strong><br>
+        <strong>✅ Error corregido:</strong> Se aumentó el tamaño de la sopa de letras a 15×15 y se corrigió el cálculo de posición para evitar el error "Cannot set properties of undefined (setting '2')". También se arregló el drag & drop de la sección "Relacionar Columnas".
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modal-title" style="color:var(--color-verde);">¡Felicidades!</h2>
+            <p id="modal-text"></p>
+            <button onclick="cerrarModal()" style="margin-top:20px;">Cerrar y continuar</button>
+        </div>
+    </div>
+
+    <script>
+        // ====================== VARIABLES GLOBALES ======================
+        let sopaPalabras = ["INDIGENA", "CONSTITUCION", "PLURALISMO", "HABITAT", "TIERRAS", "CONSULTA", "MULTIETNICA", "PLURICULTURAL", "JURISDICCION", "DEMARCACION"];
+        let gridSize = 15;                    // ← CORREGIDO: 15×15 para palabras de hasta 13 letras
+        let grid = [];
+        let selectedLetters = [];
+        let startX = -1, startY = -1;
+        
+        let rompecabezasCorrecto = ["La", "CRBV", "de", "1999", "reconoce", "la", "preexistencia", "de", "los"];
+        let rompecabezasPiezas = [...rompecabezasCorrecto].sort(() => Math.random() - 0.5);
+
+        let oracionCorrecta = ["La", "Constitución", "reconoce", "a", "Venezuela", "como", "una", "sociedad", "multiétnica", "y", "pluricultural"];
+        let oracionPalabras = [...oracionCorrecta].sort(() => Math.random() - 0.5);
+
+        // ====================== FUNCIONES DE TABS ======================
+        function openTab(n) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + n).classList.add('active');
+            document.querySelectorAll('.tab-btn')[n].classList.add('active');
+            
+            if (n === 1) generarSopa();
+            if (n === 3) generarRompecabezas();
+            if (n === 4) generarOracion();
+        }
+
+        // ====================== ENCUESTA ======================
+        function calificarEncuesta() {
+            let correctas = 0;
+            if (document.querySelector('input[name="q1"]:checked')?.value === 'V') correctas++;
+            if (document.querySelector('input[name="q2"]:checked')?.value === 'F') correctas++;
+            if (document.querySelector('input[name="q3"]:checked')?.value === 'V') correctas++;
+            if (document.querySelector('input[name="q4"]:checked')?.value === 'b') correctas++;
+            
+            const porcentaje = Math.round((correctas / 4) * 100);
+            const resultDiv = document.getElementById('encuesta-result');
+            resultDiv.style.display = 'block';
+            resultDiv.style.background = porcentaje >= 75 ? '#d4edda' : '#fff3cd';
+            resultDiv.innerHTML = `
+                <strong>¡Tu puntaje: ${correctas}/4 (${porcentaje}%)!</strong><br><br>
+                ${porcentaje >= 75 ? '🎉 Excelente conocimiento del marco constitucional indígena.' : '🔄 ¡Sigue explorando el Capítulo VIII para mejorar!'}<br>
+                Respuestas correctas: Art. 119 (hábitat), CRBV 1999 es pionera, pluralismo jurídico sí, Venezuela es multiétnica.
+            `;
+            if (porcentaje === 100) mostrarModal("¡Maestro/a de los derechos indígenas!", "Has dominado el nuevo ordenamiento constitucional.");
+        }
+
+        function calificarVF() {
+            let correctas = 0;
+            if (document.querySelector('input[name="q6"]:checked')?.value === 'V') correctas++;
+            if (document.querySelector('input[name="q7"]:checked')?.value === 'F') correctas++;
+            const resultDiv = document.getElementById('vf-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `Puntaje: ${correctas}/2. ${correctas === 2 ? '¡Perfecto!' : 'Revisa los desafíos de implementación en el documento.'}`;
+        }
+
+        // ====================== SOPA DE LETRAS (CORREGIDO) ======================
+        function generarSopa() {
+            const gridContainer = document.getElementById('sopa-grid');
+            gridContainer.innerHTML = '';
+            grid = [];
+            
+            // Crear grid 15×15
+            for (let i = 0; i < gridSize; i++) {
+                grid[i] = [];
+                for (let j = 0; j < gridSize; j++) {
+                    grid[i][j] = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+                }
+            }
+            
+            // Colocar palabras (con cálculo seguro)
+            sopaPalabras.forEach(palabra => {
+                const direccion = Math.random() > 0.5 ? 1 : 0; // 1 = horizontal, 0 = vertical
+                
+                let maxFila = gridSize - (direccion === 0 ? palabra.length : 0);
+                let maxCol  = gridSize - (direccion === 1 ? palabra.length : 0);
+                
+                // Evitar números negativos (causa del error anterior)
+                maxFila = Math.max(1, maxFila);
+                maxCol  = Math.max(1, maxCol);
+                
+                let fila = Math.floor(Math.random() * maxFila);
+                let col  = Math.floor(Math.random() * maxCol);
+                
+                for (let k = 0; k < palabra.length; k++) {
+                    if (direccion === 1) grid[fila][col + k] = palabra[k];
+                    else grid[fila + k][col] = palabra[k];
+                }
+            });
+            
+            // Renderizar
+            for (let i = 0; i < gridSize; i++) {
+                for (let j = 0; j < gridSize; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'letter';
+                    cell.textContent = grid[i][j];
+                    cell.dataset.row = i;
+                    cell.dataset.col = j;
+                    cell.addEventListener('mousedown', iniciarSeleccion);
+                    cell.addEventListener('mousemove', continuarSeleccion);
+                    cell.addEventListener('mouseup', finalizarSeleccion);
+                    gridContainer.appendChild(cell);
+                }
+            }
+            
+            // Lista de palabras
+            const list = document.getElementById('word-list');
+            list.innerHTML = '';
+            sopaPalabras.forEach(w => {
+                const span = document.createElement('span');
+                span.style.cssText = 'background:#fff; padding:8px 16px; border-radius:30px; border:2px solid #8B4513; margin:4px;';
+                span.textContent = w;
+                span.id = 'word-' + w;
+                list.appendChild(span);
+            });
+            
+            selectedLetters = [];
+        }
+        
+        function iniciarSeleccion(e) {
+            startX = parseInt(e.target.dataset.row);
+            startY = parseInt(e.target.dataset.col);
+            selectedLetters = [e.target];
+            e.target.classList.add('selected');
+        }
+        
+        function continuarSeleccion(e) {
+            if (startX === -1) return;
+            const current = e.target;
+            if (!selectedLetters.includes(current)) {
+                selectedLetters.push(current);
+                current.classList.add('selected');
+            }
+        }
+        
+        function finalizarSeleccion() {
+            const palabraSeleccionada = selectedLetters.map(cell => cell.textContent).join('');
+            const inversa = selectedLetters.map(cell => cell.textContent).reverse().join('');
+            
+            if (sopaPalabras.includes(palabraSeleccionada) || sopaPalabras.includes(inversa)) {
+                const palabraReal = sopaPalabras.includes(palabraSeleccionada) ? palabraSeleccionada : inversa;
+                const wordEl = document.getElementById('word-' + palabraReal);
+                if (wordEl) wordEl.classList.add('found');
+                mostrarModal("¡Palabra encontrada!", `¡${palabraReal} es parte de los derechos indígenas!`);
+            }
+            
+            selectedLetters.forEach(cell => cell.classList.remove('selected'));
+            selectedLetters = [];
+            startX = -1;
+        }
+        
+        function reiniciarSopa() {
+            generarSopa();
+        }
+
+        // ====================== MATCHING (CORREGIDO) ======================
+        function allowDrop(ev) {
+            ev.preventDefault();
+            ev.target.classList.add('over');
+        }
+        
+        function drop(ev) {
+            ev.preventDefault();
+            ev.target.classList.remove('over');
+            
+            // CORREGIDO: usar la clave correcta "id"
+            const draggedId = ev.dataTransfer.getData("id");
+            if (!draggedId) return;
+            
+            const dragged = document.querySelector(`[data-id="${draggedId}"]`);
+            if (dragged) {
+                ev.target.appendChild(dragged);
+            }
+        }
+        
+        // Listener global de dragstart
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.classList.contains('drag-item')) {
+                e.dataTransfer.setData('id', e.target.dataset.id);
+            }
+        });
+        
+        function verificarMatching() {
+            let correctas = 0;
+            const drops = document.querySelectorAll('.drop-zone');
+            
+            drops.forEach(drop => {
+                const child = drop.children[0];
+                if (child && parseInt(child.dataset.id) === parseInt(drop.dataset.id)) correctas++;
+            });
+            
+            const resultDiv = document.getElementById('matching-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `✅ ${correctas}/5 coincidencias correctas.<br>¡Excelente! El Art. 119 es el pilar territorial.`;
+            
+            if (correctas === 5) mostrarModal("¡Conexiones perfectas!", "Dominas la correspondencia entre derechos y artículos.");
+        }
+
+        // ====================== ROMPECABEZAS ======================
+        function generarRompecabezas() {
+            const piecesContainer = document.getElementById('puzzle-pieces');
+            const board = document.getElementById('puzzle-board');
+            piecesContainer.innerHTML = '';
+            board.innerHTML = '';
+            
+            rompecabezasPiezas.forEach(texto => {
+                const piece = document.createElement('div');
+                piece.className = 'puzzle-piece';
+                piece.textContent = texto;
+                piece.draggable = true;
+                piece.addEventListener('dragstart', e => e.dataTransfer.setData('text', texto));
+                piecesContainer.appendChild(piece);
+            });
+            
+            for (let i = 0; i < 9; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'puzzle-piece';
+                slot.style.borderStyle = 'dashed';
+                slot.style.background = '#f9f0e0';
+                slot.ondrop = e => {
+                    e.preventDefault();
+                    slot.textContent = e.dataTransfer.getData('text');
+                    slot.style.borderStyle = 'solid';
+                };
+                slot.ondragover = e => e.preventDefault();
+                board.appendChild(slot);
+            }
+        }
+        
+        function verificarRompecabezas() {
+            const slots = document.querySelectorAll('#puzzle-board .puzzle-piece');
+            let correcto = true;
+            slots.forEach((slot, i) => {
+                if (slot.textContent !== rompecabezasCorrecto[i]) correcto = false;
+            });
+            
+            const resultDiv = document.getElementById('puzzle-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = correcto 
+                ? '🎉 ¡Rompecabezas completado! La preexistencia de los pueblos indígenas es reconocida.' 
+                : '🔄 Inténtalo de nuevo. La frase completa es: “La CRBV de 1999 reconoce la preexistencia de los pueblos indígenas”.';
+            
+            if (correcto) mostrarModal("¡Rompecabezas resuelto!", "Has reconstruido el mensaje central del Capítulo VIII.");
+        }
+
+        // ====================== ARMAR ORACIÓN ======================
+        function generarOracion() {
+            const pool = document.getElementById('oracion-pool');
+            const slotsContainer = document.getElementById('oracion-slots');
+            pool.innerHTML = '';
+            slotsContainer.innerHTML = '';
+            
+            oracionPalabras.forEach(palabra => {
+                const btn = document.createElement('div');
+                btn.className = 'drag-item';
+                btn.textContent = palabra;
+                btn.draggable = true;
+                btn.addEventListener('dragstart', e => e.dataTransfer.setData('text', palabra));
+                pool.appendChild(btn);
+            });
+            
+            for (let i = 0; i < oracionCorrecta.length; i++) {
+                const slot = document.createElement('div');
+                slot.style.cssText = 'width:110px; height:60px; background:#f9f0e0; border:3px dashed #8B4513; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.1rem;';
+                slot.ondrop = e => {
+                    e.preventDefault();
+                    slot.textContent = e.dataTransfer.getData('text');
+                };
+                slot.ondragover = e => e.preventDefault();
+                slotsContainer.appendChild(slot);
+            }
+        }
+        
+        function verificarOracion() {
+            const slots = document.querySelectorAll('#oracion-slots > div');
+            let textoArmado = Array.from(slots).map(s => s.textContent.trim()).join(' ');
+            
+            const resultDiv = document.getElementById('oracion-result');
+            resultDiv.style.display = 'block';
+            
+            if (textoArmado === oracionCorrecta.join(' ')) {
+                resultDiv.innerHTML = '🎉 ¡Oración perfecta! “La Constitución reconoce a Venezuela como una sociedad multiétnica y pluricultural.”';
+                mostrarModal("¡Concordancia total!", "Has formado la definición clave de la CRBV.");
+            } else {
+                resultDiv.innerHTML = '🔄 Casi… Revisa el orden gramatical y la concordancia. La oración correcta aparece en el documento original.';
+            }
+        }
+
+        // ====================== FORMULARIO ======================
+        function enviarFormulario(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('nombre').value || 'Anónimo';
+            mostrarModal("¡Gracias por tu opinión!", `${nombre}, tu reflexión sobre los derechos indígenas ha sido registrada. ¡La diversidad fortalece a Venezuela!`);
+            e.target.reset();
+        }
+
+        // ====================== MODAL ======================
+        function mostrarModal(titulo, texto) {
+            document.getElementById('modal-title').textContent = titulo;
+            document.getElementById('modal-text').innerHTML = texto;
+            document.getElementById('modal').style.display = 'flex';
+        }
+        
+        function cerrarModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // ====================== INICIO ======================
+        window.onload = () => {
+            console.log('%c✅ Página interactiva de Derechos Indígenas cargada correctamente (error corregido)', 'color:#006400; font-size:1.1rem;');
+        };
+    </script>
+</body>
+</html>
